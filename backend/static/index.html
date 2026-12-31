@@ -17,6 +17,7 @@
   <p id="moisture">--</p>
   <p id="status">Waiting for data</p>
   <p id="pump"></p>
+  <p id="updated"></p>
   <button onclick="setPump('ON')">Pump ON</button>
   <button onclick="setPump('OFF')">Pump OFF</button>
   <p id="message"></p>
@@ -30,6 +31,7 @@
         const d = await res.json();
         show('moisture', d.moisture + '%');
         show('pump', 'Pump is ' + (d.pump ? 'ON' : 'OFF'));
+        show('updated', 'Updated ' + d.age_seconds + ' seconds ago');
         const status = d.age_seconds > 20 ? 'DEVICE OFFLINE'
           : d.status === 'DRY' ? 'DRY - water needed' : 'OK';
         show('status', status);

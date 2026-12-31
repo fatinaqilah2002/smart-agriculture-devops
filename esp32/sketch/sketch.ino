@@ -2,8 +2,8 @@
 #include <PubSubClient.h>
 
 // Must be the same as MQTT_PREFIX in your .env file. Make it unique.
-const char* TOPIC_PREFIX = "farm-CHANGE-ME";
-const char* MQTT_HOST = "test.mosquitto.org";
+const char* TOPIC_PREFIX = "farm-fatin-7391";
+const char* MQTT_HOST = "broker.hivemq.com";
 
 const int SOIL_PIN = 34;  // potentiometer = simulated soil-moisture sensor
 const int PUMP_PIN = 26;  // LED = simulated water pump
