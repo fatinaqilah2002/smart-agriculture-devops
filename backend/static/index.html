@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Agriculture</title>
+  <style>
+    body { font-family: sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; text-align: center; }
+    #moisture { font-size: 64px; margin: 8px; }
+    #status { font-size: 24px; font-weight: bold; }
+    button { font-size: 18px; padding: 10px 20px; margin: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Smart Agriculture</h1>
+  <p>Soil moisture (simulated)</p>
+  <p id="moisture">--</p>
+  <p id="status">Waiting for data</p>
+  <p id="pump"></p>
+  <button onclick="setPump('ON')">Pump ON</button>
+  <button onclick="setPump('OFF')">Pump OFF</button>
+  <p id="message"></p>
+  <script>
+    const show = (id, text) => document.getElementById(id).textContent = text;
+
+    async function refresh() {
+      try {
+        const res = await fetch('/api/latest');
+        if (!res.ok) return;
+        const d = await res.json();
+        show('moisture', d.moisture + '%');
+        show('pump', 'Pump is ' + (d.pump ? 'ON' : 'OFF'));
+        const status = d.age_seconds > 20 ? 'DEVICE OFFLINE'
+          : d.status === 'DRY' ? 'DRY - water needed' : 'OK';
+        show('status', status);
+        document.getElementById('status').style.color = status === 'OK' ? 'green' : '#c00';
+      } catch (e) {
+        show('status', 'Cannot reach server');
+      }
+    }
+
+    async function setPump(state) {
+      const res = await fetch('/api/pump', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ state })
+      });
+      show('message', res.ok ? 'Command sent: ' + state : 'Command failed');
+    }
+
+    refresh();
+    setInterval(refresh, 2000);
+  </script>
+</body>
+</html>
